@@ -3,6 +3,7 @@ import VueRouter from "vue-router";
 import Scan from "../views/Scan.vue";
 import Number from "../views/Number.vue";
 import NotFound from "../views/NotFound.vue";
+import Support from "../views/Support.vue";
 
 Vue.use(VueRouter);
 
@@ -16,6 +17,11 @@ const routes = [
     path: "/numbers/:number",
     name: "Number",
     component: Number,
+  },
+  {
+    path: "/support/:code?",
+    name: "Support",
+    component: Support,
   },
   {
     path: "*",
