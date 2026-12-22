@@ -44,6 +44,8 @@ func (s *Server) registerRoutes(disableClient bool) error {
 		GET("/numbers/:number/scan/googlesearch", ValidateScanURL, googleSearchScan).
 		GET("/numbers/:number/scan/ovh", ValidateScanURL, ovhScan)
 
+	group.GET("/support/ws", supportWebSocket)
+
 	v2routes := v2.NewServer().Routes()
 	for _, r := range v2routes {
 		group.Handle(r.Method, r.Path, r.HandlerFunc)
